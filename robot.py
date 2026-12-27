@@ -20,7 +20,9 @@ def tebak(a, b, arus_ma):
     if not dugaan:
         dugaan.append("Normal")
     return dugaan
-        
+
+def sensor_a_macet(a_diam, a_nyala, arus_ma):
+    return arus_ma > 100 and a_diam - a_nyala < 0.1
 
 print("Normal            ->", tebak(*ukur()))
 print("Sambungan buruk   ->", tebak(*ukur(r_sambungan=1.0)))
@@ -29,3 +31,6 @@ print("Baterai lemah     ->", tebak(*ukur(baterai=5.4, r_baterai=3.3, arus=0.15)
 print("Kabel motor lepas ->", tebak(*ukur(arus=0.002)))
 print("Dua gangguan      ->", tebak(*ukur(r_sambungan = 1.0, arus = 0.41)))
 print("Lemah, 200 mA     ->", tebak(*ukur(baterai=5.4, r_baterai=3.3, arus=0.20)))
+print("Robot 1           ->", sensor_a_macet(5.4, 4.9, 150))
+print("Robot 2           ->", sensor_a_macet(5.4, 5.4, 150))
+print("Kabel lepas       ->", sensor_a_macet(6.1, 6.1, 2))

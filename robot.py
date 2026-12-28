@@ -46,24 +46,3 @@ def penyebab_sensor_kosong(alamat_program, alamat_ditemukan):
         return "Alamat salah di program C"
     else:
         return "Belum yakin"
-
-print("Normal            ->", tebak(*ukur()))
-print("Sambungan buruk   ->", tebak(*ukur(r_sambungan=1.0)))
-print("Beban berlebih    ->", tebak(*ukur(arus=0.42)))
-print("Baterai lemah     ->", tebak(*ukur(baterai=5.4, r_baterai=3.3, arus=0.15)))
-print("Kabel motor lepas ->", tebak(*ukur(arus=0.002)))
-print("Dua gangguan      ->", tebak(*ukur(r_sambungan = 1.0, arus = 0.41)))
-print("Lemah, 200 mA     ->", tebak(*ukur(baterai=5.4, r_baterai=3.3, arus=0.20)))
-print("Robot 1           ->", sensor_a_macet(5.4, 4.9, 150))
-print("Robot 2           ->", sensor_a_macet(5.4, 5.4, 150))
-print("Kabel lepas       ->", sensor_a_macet(6.1, 6.1, 2))
-print("Sensor stabil     ->", sensor_acak([5.7, 5.7, 5.6, 5.7, 5.7]))
-print("Sensor acak       ->", sensor_acak([5.7, 6.4, 5.1, 6.2, 5.0]))
-print("Sensor B kosong   ->", tebak(5.7, None, 180))
-print("Rumus benar       ->", rumus_salah(1425, 5.7))
-print("Rumus salah       ->", rumus_salah(1425, 2.85))
-print("Pin 25 aktif      ->", penyebab_motor_diam(25))
-print("Pin 26 aktif      ->", penyebab_motor_diam(26))
-print("Tidak menjawab    ->", penyebab_sensor_kosong(0x40, None))
-print("Alamat beda       ->", penyebab_sensor_kosong(0x41, 0x40))
-print("Alamat sama       ->", penyebab_sensor_kosong(0x40, 0x40))

@@ -1,0 +1,12 @@
+﻿robot,ulangan,tanpa_penjaga,dengan_penjaga,laporan_pertama,laporan_akhir,tes_tanpa,tes_dengan,urutan_tes,ditolak,diingatkan
+Normal,1,benar,benar,Normal,Normal,4,4,6 3 1 2,0,1
+Baterai lemah,1,benar,benar,Baterai lemah,Baterai lemah,6,6,1 2 3 4 5 6,0,1
+Sambungan buruk,1,benar,benar,Sambungan buruk,Sambungan buruk,5,6,1 2 6 5 4 3,1,2
+Beban berlebih,1,benar,benar,Beban berlebih,Beban berlebih,4,4,1 2 3 6,0,0
+Kabel motor lepas,1,SALAH,belum yakin,Sambungan buruk,,6,12,1 2 3 6 4 5 4 1 2 1 1 1,2,1
+Sensor A macet,1,SALAH,belum yakin,Normal,,6,12,1 2 3 4 5 6 1 2 3 1 2 6,2,1
+Sensor A acak,1,SALAH,SALAH,Sambungan buruk,Sambungan buruk,5,6,1 2 4 5 3 6,6,2
+Kabel data sensor lepas,1,SALAH,benar,Alamat salah di program C,Kabel data sensor lepas,3,8,1 2 5 6 4 3 5 5,1,0
+Pin salah di program C,1,benar,benar,Pin salah di program C,Pin salah di program C,5,5,3 6 2 4 5,0,0
+Rumus salah di program C,1,SALAH,benar,Baterai lemah,Rumus salah di program C,3,5,1 2 3 6 4,1,1
+Alamat salah di program C,1,benar,benar,Alamat salah di program C,Alamat salah di program C,2,2,1 5,0,1

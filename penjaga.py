@@ -45,6 +45,20 @@ def tes_kurang(dugaan, tes_dipakai):
             kurang.append(TES_WAJIB[d])
     return kurang
 
+def bertentangan(robot, dugaan):
+    salah = []
+    pin = robot["pin_aktif"]
+    alamat = robot["alamat_ditemukan"]
+
+    if "Kabel motor lepas" in dugaan and pin != 25:
+        salah.append("Kabel motor lepas")
+    if "Pin salah di program C" in dugaan and pin == 25:
+        salah.append("Pin salah di program C")
+    if "Kabel data sensor lepas" in dugaan and alamat is not None:
+        salah.append("Kabel data sensor lepas")
+    if "Alamat salah di program C" in dugaan and alamat is None:
+        salah.append("Alamat salah di program C")
+    return salah
 
 if __name__ == "__main__":
     # Robot dengan dua masalah: baterai lemah + pin salah
@@ -53,3 +67,5 @@ if __name__ == "__main__":
     print("Dugaan 2:", periksa(robot, ["Pin salah di program C", "Baterai lemah"]))
     print("Tanpa tes 4 :", tes_kurang(["Kabel motor lepas"], ["1", "2"]))
     print("Dengan tes 4:", tes_kurang(["Kabel motor lepas"], ["1", "2", "4"]))
+    print("Tuduh kabel :", bertentangan(robot, ["Kabel motor lepas"]))
+    print("Tuduh pin   :", bertentangan(robot, ["Pin salah di program C"]))

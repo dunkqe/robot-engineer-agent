@@ -21,7 +21,7 @@ MASALAH = {
     "Kabel motor lepas": buat_robot(arus=0.002),
     "Sensor A macet": buat_robot(a_macet=True),
     "Sensor A acak": buat_robot(a_acak=True),
-    "Kabel data sensor B lepas": buat_robot(alamat_ditemukan=None),
+    "Kabel data sensor lepas": buat_robot(alamat_ditemukan=None),
     "Pin salah di program C": buat_robot(arus=0.002, pin_aktif=26),
     "Rumus salah di program C": buat_robot(skala=0.002),
     "Alamat salah di program C": buat_robot(alamat_program=0x41),
@@ -53,14 +53,18 @@ def baca(robot, nyala, geser=None):
     return a, b, arus_ma, mentah
 
 
+def baca_a_5_kali(robot):
+    geser = random.sample([-0.7, -0.4, 0.0, 0.4, 0.7], 5)
+    return [baca(robot, False, g)[0] for g in geser]
+
+
 def jalankan_tes(robot, nomor):
     if nomor in ("1", "2"):
         a, b, arus_ma, _ = baca(robot, nyala=(nomor == "2"))
         b = "tidak terbaca" if b is None else f"{b} V"
         return f"A = {a} V, B = {b}, arus = {arus_ma} mA"
     if nomor == "3":
-        geser = random.sample([-0.7, -0.4, 0.0, 0.4, 0.7], 5)
-        return f"Sensor A = {[baca(robot, False, g)[0] for g in geser]}"
+        return f"Sensor A = {baca_a_5_kali(robot)}"
     if nomor == "4":
         return f"Pin yang aktif = {robot['pin_aktif']} (driver motor di pin 25)"
     if nomor == "5":
